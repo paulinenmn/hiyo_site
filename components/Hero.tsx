@@ -1,15 +1,15 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
+import NavLinks from "@/components/NavLinks";
 
 const CONTENT = {
   fr: {
-    nav: ["Accueil", "Prestations", "Galerie", "Informations", "FAQ", "Réservation"],
     services: ["EXTENSION GEL", "VERNIS SEMI-PERMANENT", "NAIL ART", "REMPLISSAGE", "DÉPOSE"],
     tagline: "TECHNICIENNE NAIL ARTIST",
     lang: "ENG",
   },
   en: {
-    nav: ["Home", "Services", "Gallery", "Information", "FAQ", "Booking"],
     services: ["GEL EXTENSION", "SEMI-PERMANENT POLISH", "NAIL ART", "INFILL", "REMOVAL"],
     tagline: "TECHNICIAN NAIL ARTIST",
     lang: "FR",
@@ -78,19 +78,7 @@ export default function Hero() {
         className="absolute inset-x-0 flex items-center justify-between"
         style={{ top: 0, height: "7.8%", paddingInline: "calc(6.9% + 20px)" }}
       >
-        <div className="flex items-center">
-          {t.nav.map((link, i) => (
-            <span key={link} className="flex items-center">
-              {i > 0 && <span className="text-banner mx-3 text-xs select-none">|</span>}
-              <a
-                href="#"
-                className="text-banner text-xs uppercase tracking-[2.5px]"
-              >
-                {link}
-              </a>
-            </span>
-          ))}
-        </div>
+        <NavLinks lang={lang} />
         <div className="flex items-center gap-1 text-banner text-xs tracking-wider">
           <span className="text-banner">ESTD</span>
           <span className="text-banner ml-1">[08.05.2023]</span>
@@ -156,8 +144,10 @@ export default function Hero() {
       </button>
 
       {/* NEXT */}
-      <div
-        className="absolute flex flex-col items-center gap-2 text-banner/60 text-xs tracking-[2px] uppercase select-none"
+      <Link
+        href="/prestations"
+        transitionTypes={["nav-forward"]}
+        className="absolute flex flex-col items-center gap-2 text-banner/60 text-xs tracking-[2px] uppercase select-none hover:text-banner"
         style={{ left: "96.5%", top: "55%", transform: "translate(-50%, -50%)" }}
       >
         NEXT
@@ -168,7 +158,7 @@ export default function Hero() {
           height={8}
           style={{ opacity: 0.6, transform: "rotate(90deg)" }}
         />
-      </div>
+      </Link>
 
       {/* "00" rotated */}
       <div
